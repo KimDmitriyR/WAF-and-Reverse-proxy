@@ -1,0 +1,26 @@
+[project]
+name = "waf-and-reverse-proxy"
+version = "0.1.0"
+description = "Высокоскоростной WAF и Reverse Proxy на FastAPI"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",              # веб-фреймворк: принимает запросы
+  "uvicorn[standard]>=0.30",     # сервер, который запускает FastAPI
+  "httpx>=0.27",                 # HTTP-клиент: пересылает запросы на бэкенд
+  "redis>=5.0",                  # общее хранилище: риск, чёрные списки, кэш
+  "pydantic-settings>=2.4",      # чтение настроек из переменных окружения
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",                   # запуск тестов
+  "pytest-asyncio>=0.23",        # тесты для async-кода
+  "ruff>=0.5",                   # линтер: ищет ошибки и неряшливый стиль
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
